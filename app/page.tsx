@@ -13,6 +13,7 @@ import {
   Smile,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import Link from "next/link";
 
 /* Put your images in /public/images and update these paths */
 const services = [
@@ -51,6 +52,17 @@ const stats = [
   { icon: Users, value: "2,000+", label: "Happy Patients" },
   { icon: Star, value: "4.9/5", label: "Patient Rating" },
 ];
+
+const servicePaths: Record<string, string> = {
+  "Dental Implants": "/services/dental-implants",
+  "Root Canal Treatment": "/services/root-canal",
+  "Teeth Whitening": "/services/teeth-whitening",
+  "Braces & Aligners": "/services/braces-aligners",
+  "Teeth Cleaning": "/services/teeth-cleaning",
+  "Tooth Extraction": "/services/tooth-extraction",
+  "Crowns & Bridges": "/services/crowns-bridges",
+  "Pediatric Dentistry": "/services/pediatric-dentistry",
+};
 
 const WA = "https://wa.me/919876543210";
 
@@ -99,7 +111,7 @@ export default function Home() {
         
         <section
           id="home"
-          className="relative overflow-hidden bg-[#f5fbfa]"
+          className="relative overflow-hidden bg-[#f2f8fa]"
         >
           <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#d9efeb] opacity-60 blur-3xl" />
 
@@ -108,14 +120,14 @@ export default function Home() {
             {/* LEFT CONTENT */}
             <div className="relative z-10">
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#b9ded7] bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[#0b5d57]">
-                <span className="h-2 w-2 rounded-full bg-[#0b5d57]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#b9ded7] bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[#176b87]">
+                <span className="h-2 w-2 rounded-full bg-[#54b8ac]" />
                 YOUR SMILE, OUR PRIORITY
               </span>
 
               <h1 className="mt-7 max-w-xl font-serif text-5xl font-bold leading-[1.12] tracking-tight text-slate-900 md:text-6xl lg:text-[68px]">
                 Confident Smiles.
-                <span className="mt-2 block text-[#0b7770]">
+                <span className="mt-2 block text-[#176b87]">
                   Healthier Lives.
                 </span>
               </h1>
@@ -131,7 +143,7 @@ export default function Home() {
 
                 <a
                   href={WA}
-                  className="group flex items-center gap-3 rounded-xl bg-[#0b5d57] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#0b5d57]/20 transition hover:-translate-y-1 hover:bg-[#084a45]"
+                  className="group flex items-center gap-3 rounded-xl bg-[#176b87] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#176b87]/20 transition hover:-translate-y-1 hover:bg-[#125a73]"
                 >
                   <FaWhatsapp size={19} />
                   Book Appointment
@@ -143,7 +155,7 @@ export default function Home() {
 
                 <a
                   href="#services"
-                  className="rounded-xl border border-slate-200 bg-white px-7 py-4 text-sm font-semibold text-slate-700 transition hover:border-[#0b5d57] hover:text-[#0b5d57]"
+                  className="rounded-xl border border-slate-200 bg-white px-7 py-4 text-sm font-semibold text-slate-700 transition hover:border-[#176b87] hover:text-[#176b87]"
                 >
                   Explore Treatments
                 </a>
@@ -157,7 +169,7 @@ export default function Home() {
                     <Icon
                       size={25}
                       strokeWidth={1.6}
-                      className="text-[#0b7770]"
+                      className="text-[#176b87]"
                     />
                     <p className="text-lg font-bold text-slate-900">
                       {value}
@@ -224,19 +236,19 @@ export default function Home() {
         {/* SERVICES */}
         <section id="services" className="bg-[#f4fafc] py-14">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="flex items-end justify-between">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-600">OUR SERVICES</p>
                 <h2 className="mt-1 font-serif text-3xl font-bold text-slate-900">Comprehensive Dental Care</h2>
               </div>
-              <a href="#services" className="flex items-center gap-1 text-sm font-semibold text-[#0b4a62]">
+              <Link href="/services" className="flex items-center gap-1 text-sm font-semibold text-[#176b87]">
                 View All Services <ArrowRight size={14} />
-              </a>
+              </Link>
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((s) => (
-                <a key={s.title} href="#contact" className="group flex gap-3 rounded-xl border border-slate-100 bg-white p-3 shadow-sm transition hover:shadow-md">
+                <Link key={s.title} href={servicePaths[s.title]} className="group flex gap-3 rounded-xl border border-slate-100 bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <img src={s.img} alt={s.title} className="h-24 w-24 shrink-0 rounded-lg bg-slate-100 object-cover" />
                   <div className="flex flex-1 flex-col justify-between">
                     <div>
@@ -247,7 +259,7 @@ export default function Home() {
                       <ArrowRight size={14} />
                     </span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -276,7 +288,7 @@ export default function Home() {
         {/* DENTIST + CLINIC */}
         <section id="about" className="py-12 bg-white">
           <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:divide-x lg:divide-slate-200 ">
-            <div className="flex flex-col gap-6 sm:flex-row">
+            <div id="doctors" className="flex flex-col gap-6 sm:flex-row">
               <img src="https://media.istockphoto.com/id/657464974/photo/charming-young-medical-expert.jpg?s=612x612&w=0&k=20&c=4-PhDQ-staX5ac5d_xOj1EvOAI5W7pB3O06nX0it2rI=" alt="Dr. Priya Sharma" className="h-64 w-full rounded-xl bg-slate-100 object-cover sm:w-52" />
               <div className="self-center">
                 <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-600">MEET YOUR DENTIST</p>
@@ -306,7 +318,7 @@ export default function Home() {
         </section>
 
         {/* TESTIMONIALS */}
-        <section className="pb-12 bg-white">
+        <section id="testimonials" className="pb-12 bg-white">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 lg:grid-cols-[1fr_3fr]">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-600">PATIENT TESTIMONIALS</p>

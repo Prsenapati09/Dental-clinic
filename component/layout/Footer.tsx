@@ -1,120 +1,112 @@
+import Image from "next/image";
+import Link from "next/link";
 import {
-  Smile,
-  Phone,
-  MessageCircle,
+  ArrowUpRight,
+  CalendarDays,
   Mail,
   MapPin,
-  CalendarDays,
-  ArrowRight,
+  Phone,
 } from "lucide-react";
-import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 
-const quickLinks = ["Home", "About", "Services", "Gallery", "FAQs", "Contact"];
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Contact", href: "/contact" },
+];
+
 const services = [
-  "Dental Implants",
-  "Root Canal Treatment",
-  "Teeth Whitening",
-  "Braces & Aligners",
-  "Teeth Cleaning",
+  { label: "Dental Implants", href: "/services/dental-implants" },
+  { label: "Root Canal Treatment", href: "/services/root-canal" },
+  { label: "Teeth Whitening", href: "/services/teeth-whitening" },
+  { label: "Braces & Aligners", href: "/services/braces-aligners" },
+  { label: "Teeth Cleaning", href: "/services/teeth-cleaning" },
 ];
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative bg-[#0b3a52] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr_1.2fr]">
-        {/* Brand */}
+    <footer className="site-footer">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1.15fr_1.2fr]">
         <div>
-          <div className="flex items-center gap-2">
-            <Smile size={38} strokeWidth={1.5} />
-            <div className="leading-none">
-              <p className="text-2xl font-bold">SmileCare</p>
-              <p className="mt-1 text-[10px] tracking-[0.2em]">DENTAL CLINIC</p>
-            </div>
-          </div>
-          <p className="mt-4 max-w-55 text-xs leading-relaxed text-slate-300">
+          <Link href="/" className="site-brand site-footer-brand">
+            <Image src="/smilecare-mark.svg" alt="" width={46} height={46} />
+            <span className="site-brand-copy">
+              <span className="site-brand-name">SmileCare</span>
+              <span className="site-brand-caption">DENTAL CLINIC</span>
+            </span>
+          </Link>
+          <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
             Comprehensive and compassionate dental care for the whole family.
           </p>
-          <div className="mt-4 flex gap-4">
-            <a href="#" aria-label="Instagram"><FaInstagram size={18} /></a>
-            <a href="#" aria-label="Facebook"><FaFacebookF size={18} /></a>
-            <a href="#" aria-label="YouTube"><FaYoutube size={18} /></a>
-          </div>
         </div>
 
-        {/* Quick links */}
         <div>
-          <h4 className="mb-4 text-sm font-semibold">Quick Links</h4>
-          <ul className="space-y-2.5 text-xs text-slate-300">
-            {quickLinks.map((l) => (
-              <li key={l}>
-                <a href={`#${l.toLowerCase()}`} className="hover:text-white">{l}</a>
+          <h2 className="site-footer-heading">Explore</h2>
+          <ul className="site-footer-list">
+            {quickLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Services */}
         <div>
-          <h4 className="mb-4 text-sm font-semibold">Our Services</h4>
-          <ul className="space-y-2.5 text-xs text-slate-300">
-            {services.map((s) => (
-              <li key={s}>
-                <a href="#services" className="hover:text-white">{s}</a>
+          <h2 className="site-footer-heading">Our Services</h2>
+          <ul className="site-footer-list">
+            {services.map((service) => (
+              <li key={service.href}>
+                <Link href={service.href}>{service.label}</Link>
               </li>
             ))}
             <li>
-              <a href="#services" className="flex items-center gap-1 font-medium text-white">
-                View All Services <ArrowRight size={12} />
-              </a>
+              <Link href="/services" className="site-footer-all">
+                View all services <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </li>
           </ul>
         </div>
 
-        {/* Contact */}
-        <div>
-          <h4 className="mb-4 text-sm font-semibold">Contact Us</h4>
-          <ul className="space-y-3 text-xs text-slate-300">
-            <li className="flex items-center gap-2"><Phone size={14} /> +91 98765 43210</li>
-            <li className="flex items-center gap-2"><FaWhatsapp size={14} /> +91 98765 43210</li>
-            <li className="flex items-center gap-2"><Mail size={14} /> info@smilecare.in</li>
-            <li className="flex items-start gap-2">
-              <MapPin size={14} className="mt-0.5 shrink-0" />
-              MG Road, Bengaluru - 560001, Karnataka, India
+        <div id="contact">
+          <h2 className="site-footer-heading">Get in touch</h2>
+          <ul className="site-footer-contact">
+            <li>
+              <Phone size={16} aria-hidden="true" />
+              <a href="tel:+919876543210">+91 98765 43210</a>
+            </li>
+            <li>
+              <FaWhatsapp size={16} aria-hidden="true" />
+              <a href="https://wa.me/919876543210">WhatsApp us</a>
+            </li>
+            <li>
+              <Mail size={16} aria-hidden="true" />
+              <a href="mailto:info@smilecare.in">info@smilecare.in</a>
+            </li>
+            <li>
+              <MapPin size={16} aria-hidden="true" />
+              <span>MG Road, Bengaluru - 560001, Karnataka, India</span>
+            </li>
+            <li>
+              <CalendarDays size={16} aria-hidden="true" />
+              <span>Mon - Sat: 10:00 AM - 7:00 PM · Sunday: Closed</span>
             </li>
           </ul>
         </div>
-
-        {/* Hours */}
-        <div>
-          <h4 className="mb-4 text-sm font-semibold">Clinic Hours</h4>
-          <div className="flex items-start gap-2 text-xs text-slate-300">
-            <CalendarDays size={14} className="mt-0.5" />
-            <div>
-              <p>Mon - Sat: 10:00 AM - 7:00 PM</p>
-              <p className="mt-1">Sunday: Closed</p>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-slate-300 sm:flex-row">
-          <p>© 2025 SmileCare Dental Clinic. All rights reserved.</p>
-          <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-white">Privacy Policy</a>
-            <span>|</span>
-            <a href="#" className="hover:text-white">Terms &amp; Conditions</a>
-          </div>
+      <div className="site-footer-bottom">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 SmileCare Dental Clinic. All rights reserved.</p>
+          <Link href="/contact" className="site-footer-contact-link">
+            Questions? Contact the clinic <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
         </div>
       </div>
-
-      {/* Floating call button */}
-      <a
-        href="tel:+919876543210"
-        aria-label="Call us"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition hover:bg-green-600"
-      >
-        <Phone size={24} />
+      <a href="tel:+919876543210" aria-label="Call SmileCare Dental Clinic" className="site-call-fab">
+        <Phone size={21} aria-hidden="true" />
       </a>
     </footer>
   );

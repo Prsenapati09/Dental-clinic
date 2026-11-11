@@ -32,7 +32,7 @@ const services: Service[] = [
   {
     title: "Root Canal Treatment",
     desc: "Save your natural tooth and relieve pain with advanced root canal care.",
-    slug: "root-canal-treatment",
+    slug: "root-canal",
     img: "https://plus.unsplash.com/premium_photo-1722873143643-ea42854f97d1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     icon: FaTooth,
   },
